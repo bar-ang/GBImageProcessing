@@ -5,7 +5,8 @@ import sys
 from sklearn.cluster import KMeans
 import matplotlib.pyplot as plt
 
-MAX_TILES = 128
+MAX_TILES = 256
+VRAM_ONLY_MAX_TILES = 256
 
 def calc_pic_size(orig_size, base_size):
     h_percent = (base_size / float(orig_size[1]))
@@ -71,7 +72,6 @@ def block_to_tile(block):
 
 def make_binary_tilemap(tmap):
     b = []
-    # import pdb; pdb.set_trace()
     for row in tmap:
         for tile in row:
             b.append(tile)
@@ -165,8 +165,6 @@ def main(argv):
         sys.exit(-1)
     
     img = Image.open(argv[1]).convert("RGB")
-#    img = img.resize(calc_pic_size(img.size, 20 * 8), Image.NEAREST)
-
     img = img.resize((32*8, 32*8))
     
     # Convert to NumPy array
@@ -180,8 +178,8 @@ def main(argv):
 
 
     blocks, tmap = remove_duplicate_blocks(blocks)
-
     print(f"image contains {len(blocks)} different blocks")
+
     if len(blocks) > MAX_TILES:
         print("reducing number of blocks")
         blocks, block_to_center = reduce_num_blocks(blocks, num_blocks=MAX_TILES)
@@ -189,7 +187,14 @@ def main(argv):
     else:
         reduced_tmap = tmap
 
+    # glued = concat_blocks(blocks)
+    # plt.imshow(glued)
+    # plt.show()
+
     rebuilded = rebuild_from_blocks(blocks, reduced_tmap)
+    reduced_tmap = (reduced_tmap - 128) % 256
+    
+
 
     # Converting the blocks into binary tiles & tilemap
     all_tiles = [block_to_tile(block) for block in blocks]
@@ -205,7 +210,7 @@ def main(argv):
         f.write(b)
 
 
-    if MAX_TILES < 256:
+    if MAX_TILES <= VRAM_ONLY_MAX_TILES:
         tilemap = make_binary_tilemap(reduced_tmap)
         with open("tilemap.2bpp", "wb") as f:
             f.write(tilemap)
