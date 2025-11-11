@@ -29,7 +29,7 @@ WaitVBlank:
 
 	; Copy the tile data
 	ld de, Tiles
-	ld hl, $9000
+	ld hl, $8800
 	ld bc, TilesEnd - Tiles
 CopyTiles:
 	ld a, [de]
