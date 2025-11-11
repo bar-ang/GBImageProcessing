@@ -12,6 +12,9 @@ EntryPoint:
 	ld a, 0
 	ld [rNR52], a
 
+	ld a, 0
+	ld [frame], a
+
 	call InitKeys
 
 	; Do not turn the LCD off outside of VBlank
@@ -63,6 +66,16 @@ Process:
 	cp 144
 	jp c, Process ; rLY < 0, VBlank still not finish
 
+	ld a, [frame]
+	inc a
+	ld [frame], a
+	
+
+	ld a, [frame]
+	and a, 0xF
+	cp a, 0
+	jp nz, Process
+
 	call UpdateKeys
 
 	ld a, [wCurKeys]
@@ -103,9 +116,11 @@ Process:
 	ld [rSCY], a
 	
 	.after_down:
-	
+
 	jp Process
 
+SECTION "Counter", WRAM0
+	frame: db
 
 SECTION "Tiles", ROM0
 
