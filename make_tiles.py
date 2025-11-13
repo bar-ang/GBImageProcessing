@@ -157,7 +157,7 @@ def blocks_sort(blocks):
     vmat = np.std(diff, axis=(1, 2))
     mmat = np.median(diff, axis=(1, 2))
     # import pdb; pdb.set_trace()
-    return 50*vmat + ((vmat.max()-vmat))*mmat
+    return 20*vmat + ((vmat.max()-vmat))*mmat
 
 def main(argv):
     if len(argv) < 2:
