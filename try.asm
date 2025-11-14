@@ -12,9 +12,6 @@ EntryPoint:
 	ld a, 0
 	ld [rNR52], a
 
-	ld a, 0
-	ld [frame], a
-
 	call InitKeys
 
 	; Do not turn the LCD off outside of VBlank
@@ -74,35 +71,36 @@ WaitVBlank:
 	ld a, %00011011
 	ld [rBGP], a
 
+	ld a, 0x40
+	ld [wInt], a
 Process:
-	; ld a, [frame]
-	; inc a
-	; ld [frame], a
+	ld a, [wInt]
+	ldh [rLYC], a
+	ldh a, [rSTAT]
+	set 6, a
+	ldh [rSTAT], a
 
-	ld a, [rLY]
-	ld [wLY], a
 
-	and a, 0xF
-	cp a, 0
-	jp nz, .wait_next_LY
-
-	
 	ld a, [rLCDC]
+	ld b, a
+	.wait_int:
+	ldh a, [rSTAT]
+	bit 2, a
+	jp z, .wait_int
+
+	ld a, b
 	xor a, $10
 	ld [rLCDC], a
 
-	.wait_next_LY:
-		ld a, [wLY]
-		ld b, a
-		ld a, [rLY]
-		cp a, b
-		jp z, .wait_next_LY
-	
+	ld a, [wInt]
+	xor a, 0x20
+	ld [wInt], a
+
+
 	jp Process
 
 SECTION "Counter", WRAM0
-	frame: db
-	wLY: db
+	wInt: db
 
 SECTION "Tiles", ROM0
 
