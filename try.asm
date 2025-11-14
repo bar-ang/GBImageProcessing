@@ -75,27 +75,34 @@ WaitVBlank:
 	ld [rBGP], a
 
 Process:
-	ld a, [rLY]
-	cp 144
-	jp c, Process
-	
-	ld a, [frame]
-	inc a
-	ld [frame], a
+	; ld a, [frame]
+	; inc a
+	; ld [frame], a
 
-	ld a, [frame]
-;	and a, $1F
+	ld a, [rLY]
+	ld [wLY], a
+
+	and a, 0xF
 	cp a, 0
-	jp nz, Process
+	jp nz, .wait_next_LY
+
 	
 	ld a, [rLCDC]
 	xor a, $10
 	ld [rLCDC], a
+
+	.wait_next_LY:
+		ld a, [wLY]
+		ld b, a
+		ld a, [rLY]
+		cp a, b
+		jp z, .wait_next_LY
 	
 	jp Process
 
 SECTION "Counter", WRAM0
 	frame: db
+	wLY: db
 
 SECTION "Tiles", ROM0
 
