@@ -1,5 +1,4 @@
 INCLUDE "hardware.inc"
-INCLUDE "io.asm"
 
 SECTION "Header", ROM0[$100]
 
@@ -11,8 +10,6 @@ EntryPoint:
 	; Shut down audio circuitry
 	ld a, 0
 	ld [rNR52], a
-
-	call InitKeys
 
 	; Do not turn the LCD off outside of VBlank
 WaitVBlank:
