@@ -68,10 +68,10 @@ WaitVBlank:
 	ld a, %00011011
 	ld [rBGP], a
 
-	ld a, 0x40
-	ld [wInt], a
+	ld a, 0
+	ld e, a
 Process:
-	ld a, [wInt]
+	ld a, e
 	ldh [rLYC], a
 	ldh a, [rSTAT]
 	set 6, a
