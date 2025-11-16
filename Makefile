@@ -4,7 +4,7 @@
 # or set GAME variable inside this file.
 
 # Default game name (without extension)
-GAME ?= improc
+GAME ?= vblank_interrupt
 
 # Tools
 RGBASM = rgbasm
@@ -17,7 +17,7 @@ RGBFIXFLAGS = -v -p 0xFF
 # Targets
 all: $(GAME).gb
 
-$(GAME).o: *.asm *.2bpp
+$(GAME).o: *.asm
 	$(RGBASM) -o $@ $(GAME).asm
 
 $(GAME).gb: $(GAME).o
