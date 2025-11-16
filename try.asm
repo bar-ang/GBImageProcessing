@@ -89,9 +89,14 @@ Process:
 	xor a, $10
 	ld [rLCDC], a
 
-	ld a, [wInt]
-	xor a, 0x20
-	ld [wInt], a
+	ld a, e
+	add a, 0x8
+	cp a, 144
+	jp c, .cont
+	sub a, 144
+
+	.cont:
+	ld e, a
 
 
 	jp Process
